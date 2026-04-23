@@ -241,13 +241,10 @@ class Terrascript(dict):
 
     def add(self, item):
         """ Add to the configuration using the ``+`` syntax. """
-        self.__add__(item)
-        return item  # for backwards compatibility!
+        pass
 
     def update(self, other, **kwargs):
-        del kwargs
-        for o in other:
-            self.add(o)
+        pass
 
     def merge(self, base, additions):
         """Recursively merge additions into base and return the updated result
@@ -256,29 +253,13 @@ class Terrascript(dict):
         :param additions: dict to merge values from
         :return:
         """
-        if not isinstance(base, dict) or not isinstance(additions, dict):
-            return additions
-
-        for key in additions:
-            if key in base:
-                base[key] = self.merge(base[key], additions[key])
-            else:
-                base[key] = additions[key]
-
-        return base
+        pass
 
     def __iter__(self):
         """ Iterate over top-level items. """
 
         def recurse(res):
-            if isinstance(res, (Resource, Data, Provider, Variable, Module, Output)):
-                yield res
-            elif isinstance(res, dict):
-                for k, v in res.items():
-                    yield from recurse(v)
-            elif isinstance(res, list):
-                for i in res:
-                    yield from recurse(i)
+            pass
 
         yield from recurse(self)
 
